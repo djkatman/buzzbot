@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>X BuzzBot - 設定</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0F1923; color: #E2E8F0;
+      font-family: 'Hiragino Sans','Noto Sans JP',sans-serif;
+      font-size: 13px; padding: 24px; min-width: 420px;
+    }
+    h1 { font-size: 18px; color: #1DA1F2; margin-bottom: 24px; }
+    .section { margin-bottom: 28px; }
+    .section-title {
+      font-size: 11px; font-weight: 700; color: #64748B;
+      text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+      padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    label { display: block; font-size: 11px; color: #94A3B8; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05); color: #E2E8F0;
+      font-size: 12px; font-family: inherit; margin-bottom: 12px;
+      outline: none; transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #1DA1F2; }
+    select option { background: #1a2537; }
+    textarea { resize: vertical; line-height: 1.6; }
+    .hint { font-size: 10px; color: #475569; margin-top: -8px; margin-bottom: 12px; line-height: 1.5; }
+    .hint a { color: #1DA1F2; }
+    .prompt-meta {
+      display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;
+    }
+    .char-counter { font-size: 10px; color: #475569; }
+    .btn-reset {
+      background: none; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px;
+      color: #64748B; font-size: 10px; padding: 3px 8px; cursor: pointer; font-family: inherit;
+    }
+    .btn-reset:hover { border-color: rgba(255,255,255,0.2); color: #94A3B8; }
+    .placeholder-hint {
+      background: rgba(29,161,242,0.06); border: 1px solid rgba(29,161,242,0.15);
+      border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; font-size: 11px;
+      color: #7EB8E8; line-height: 1.7;
+    }
+    .placeholder-hint code {
+      background: rgba(29,161,242,0.15); border-radius: 4px;
+      padding: 1px 5px; font-family: monospace; font-size: 11px;
+    }
+    .btn-save {
+      width: 100%; padding: 10px;
+      background: linear-gradient(135deg,#1DA1F2,#0C85D0);
+      border: none; border-radius: 8px; color: white; font-size: 13px;
+      font-weight: 700; cursor: pointer; font-family: inherit;
+    }
+    .btn-save:hover { opacity: 0.85; }
+    .saved-msg { text-align: center; color: #22C55E; font-size: 11px; margin-top: 8px; display: none; }
+  </style>
+</head>
+<body>
+  <h1>⚙️ X BuzzBot 設定</h1>
+
+  <!-- AIプロバイダー -->
+  <div class="section">
+    <div class="section-title">AIプロバイダー</div>
+    <label>文章生成API</label>
+    <select id="apiProvider">
+      <option value="claude">Anthropic (Claude Haiku) ← 使用中</option>
+      <option value="openai">OpenAI (GPT-4o-mini)</option>
+    </select>
+
+    <label>Claude APIキー（文章生成用）</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-api03-..." />
+    <p class="hint">
+      <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> で取得できます。
+    </p>
+
+    <label>OpenAI APIキー（任意・AI画像生成用）</label>
+    <input type="password" id="openaiApiKey" placeholder="sk-..." />
+    <p class="hint">
+      <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a> で取得。1枚約$0.04。
+    </p>
+  </div>
+
+  <!-- プロンプト設定 -->
+  <div class="section">
+    <div class="section-title">AI投稿生成プロンプト</div>
+
+    <div class="placeholder-hint">
+      以下のプレースホルダーが使えます：<br>
+      <code>{{buzz_text}}</code> バズ投稿のテキスト<br>
+      <code>{{likes}}</code> いいね数　
+      <code>{{retweets}}</code> RT数　
+      <code>{{buzz_score}}</code> BuzzScore
+    </div>
+
+    <div class="prompt-meta">
+      <label style="margin:0">プロンプト本文</label>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="char-counter" id="char-counter">0文字</span>
+        <button class="btn-reset" id="btn-reset-prompt">デフォルトに戻す</button>
+      </div>
+    </div>
+    <textarea id="customPrompt" rows="16" placeholder="プロンプトを入力..."></textarea>
+    <p class="hint">
+      末尾の出力形式指定（JSON配列）は自動で追加されます。書かなくてOKです。
+    </p>
+  </div>
+
+  <!-- バズ検出設定 -->
+  <div class="section">
+    <div class="section-title">バズ検出設定</div>
+    <label>BuzzScore 閾値（この値以上をバズ投稿と判定）</label>
+    <input type="number" id="buzzThreshold" value="300" min="0" max="100000" />
+  </div>
+
+  <button class="btn-save" id="btn-save">💾 保存する</button>
+  <p class="saved-msg" id="saved-msg">✅ 設定を保存しました</p>
+
+  <script src="options.js"></script>
+</body>
+</html>

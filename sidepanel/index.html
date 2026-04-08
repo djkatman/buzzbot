@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X BuzzBot</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">𝕏</div>
+        <div class="logo-text">
+          <span class="logo-name">BuzzBot</span>
+          <span class="logo-sub">バズ検出 &amp; AI投稿生成</span>
+        </div>
+      </div>
+      <div id="scan-status" class="status-badge status-scanning">
+        <span class="status-dot"></span>
+        <span class="status-label">スキャン中</span>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="stat-buzz">0</span>
+        <span class="stat-unit">件</span>
+        <span class="stat-label">バズ検出</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-value" id="stat-today" style="color:#1DA1F2">—</span>
+        <span class="stat-label">本日投稿</span>
+      </div>
+    </div>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="buzz">🔥 バズ一覧</button>
+      <button class="tab" data-tab="generate">✨ AI生成</button>
+      <button class="tab" data-tab="original">📝 オリジナル</button>
+    </nav>
+  </header>
+
+  <main class="main">
+    <!-- バズ一覧タブ -->
+    <section id="tab-buzz" class="tab-content active">
+      <div class="scan-info">
+        <span id="last-scan-time">まだスキャンしていません</span>
+        <button id="btn-scan-now" class="btn-text">今すぐスキャン</button>
+      </div>
+      <div id="buzz-list" class="post-list">
+        <div class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <p>X.comを開いてタイムラインをスクロールすると<br>バズ投稿が自動検出されます</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI生成タブ -->
+    <section id="tab-generate" class="tab-content">
+      <div id="selected-buzz-card" class="reference-card hidden">
+        <div class="reference-label">参考バズ投稿</div>
+        <div id="selected-buzz-text" class="reference-text"></div>
+        <div id="selected-buzz-score" class="reference-score"></div>
+      </div>
+      <div id="generating-indicator" class="generating hidden">
+        <div class="spinner"></div>
+        <p class="generating-text">AIが投稿を生成中…</p>
+        <p class="generating-sub">Claude で3パターン作成</p>
+      </div>
+      <div id="generated-list" class="post-list"></div>
+      <div id="generate-empty" class="empty-state">
+        <div class="empty-icon">✨</div>
+        <p>バズ一覧から「AI生成」ボタンを<br>押してください</p>
+      </div>
+    </section>
+    <!-- オリジナル投稿タブ -->
+    <section id="tab-original" class="tab-content">
+      <div class="original-prompt-area">
+        <label class="original-label">テーマ・ネタを入力してください</label>
+        <textarea id="original-topic" class="original-textarea" placeholder="例: 野良猫との朝の出会い、最近驚いたニュース、仕事帰りの一コマ…"></textarea>
+        <div class="original-actions">
+          <span id="original-topic-count" class="topic-char-count">0文字</span>
+          <button id="btn-generate-original" class="btn-generate-original">✨ 生成する</button>
+        </div>
+      </div>
+      <div id="original-generating" class="generating hidden">
+        <div class="spinner"></div>
+        <p class="generating-text">AIが投稿を生成中…</p>
+        <p class="generating-sub">Claude で3パターン作成</p>
+      </div>
+      <div id="original-list" class="post-list"></div>
+      <div id="original-empty" class="empty-state">
+        <div class="empty-icon">📝</div>
+        <p>テーマを入力して「生成する」を<br>押してください</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-text">X BuzzBot v1.0 · X API不使用</span>
+    <button id="btn-settings" class="btn-settings">⚙️ 設定・APIキー</button>
+  </footer>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
